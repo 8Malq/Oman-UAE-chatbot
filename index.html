@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oman & UAE Relations Chat | دردشة العلاقات العمانية الإماراتية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .arabic { font-family: 'Amiri', 'Times New Roman', serif; }
+        .gradient-bg { background: linear-gradient(135deg, #1e40af 0%, #dc2626 50%, #059669 100%); }
+        .chat-container { height: 70vh; }
+        .message-bubble { max-width: 80%; word-wrap: break-word; }
+        .user-message { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+        .bot-message { background: linear-gradient(135deg, #10b981, #059669); }
+        .typing-indicator { animation: pulse 1.5s ease-in-out infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        .flag-oman { background: linear-gradient(to right, #ffffff 33%, #dc2626 33%, #dc2626 66%, #059669 66%); }
+        .flag-uae { background: linear-gradient(to right, #dc2626 25%, #059669 25%, #059669 50%, #ffffff 50%, #ffffff 75%, #000000 75%); }
+        .chat-input:focus { outline: none; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white py-6">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-3xl font-bold mb-2">Oman & UAE Relations Chat</h1>
+            <h2 class="text-2xl arabic mb-4">دردشة العلاقات العمانية الإماراتية</h2>
+            <div class="flex justify-center gap-4">
+                <button onclick="switchLanguage('en')" id="btn-en" class="bg-white text-blue-600 px-4 py-2 rounded-full font-semibold hover:bg-blue-50 transition-colors">English</button>
+                <button onclick="switchLanguage('ar')" id="btn-ar" class="bg-white text-blue-600 px-4 py-2 rounded-full font-semibold hover:bg-blue-50 transition-colors arabic">العربية</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Chat Interface -->
+    <main class="container mx-auto px-6 py-6">
+        <!-- Language Content Containers -->
+        <div id="content-en" class="language-content">
+            <!-- Chat Container -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <!-- Chat Header -->
+                <div class="bg-gradient-to-r from-blue-600 to-green-600 text-white p-4">
+                    <h3 class="text-xl font-semibold flex items-center">🤖 Ask me anything about Oman & UAE relations!</h3>
+                    <p class="text-blue-100 text-sm mt-1">I can help with information about Oman's location, culture, Vision 2040, and bilateral relations</p>
+                </div>
+
+                <!-- Chat Messages -->
+                <div id="chat-messages-en" class="chat-container overflow-y-auto p-4 space-y-4">
+                    <!-- Initial bot message will be added dynamically -->
+                </div>
+
+                <!-- Chat Input -->
+                <div class="border-t p-4">
+                    <div class="flex gap-3">
+                        <input 
+                            type="text" 
+                            id="chat-input-en" 
+                            placeholder="Ask your question here..." 
+                            class="flex-1 chat-input border border-gray-300 rounded-lg px-4 py-2 focus:border-blue-500"
+                            onkeypress="handleKeyPress(event, 'en')"
+                        >
+                        <button 
+                            onclick="startVoiceRecognition('en')" 
+                            class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 py-2 rounded-lg font-semibold transition-colors"
+                            title="Speak"
+                        >
+                            🎤
+                        </button>
+                        <button 
+                            onclick="sendMessage('en')" 
+                            class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition-colors"
+                        >
+                            Send
+                        </button>
+                    </div>
+                    <div class="mt-3 flex flex-wrap gap-2">
+                        <button onclick="askPredefined('en', 'location')" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-sm transition-colors">📍 Where is Oman?</button>
+                        <button onclick="askPredefined('en', 'population')" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-sm transition-colors">👥 Population</button>
+                        <button onclick="askPredefined('en', 'vision2040')" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-sm transition-colors">🚀 Vision 2040</button>
+                        <button onclick="askPredefined('en', 'cooperation')" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-sm transition-colors">🤝 UAE Relations</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="content-ar" class="language-content arabic" style="display: none;" dir="rtl">
+            <!-- Chat Container -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <!-- Chat Header -->
+                <div class="bg-gradient-to-r from-blue-600 to-green-600 text-white p-4">
+                    <h3 class="text-xl font-semibold flex items-center">🤖 اسألني أي شيء عن العلاقات العمانية الإماراتية!</h3>
+                    <p class="text-blue-100 text-sm mt-1">يمكنني مساعدتك بمعلومات عن موقع عُمان وثقافتها ورؤية 2040 والعلاقات الثنائية</p>
+                </div>
+
+                <!-- Chat Messages -->
+                <div id="chat-messages-ar" class="chat-container overflow-y-auto p-4 space-y-4">
+                    <!-- Initial bot message will be added dynamically -->
+                </div>
+
+                <!-- Chat Input -->
+                <div class="border-t p-4">
+                    <div class="flex gap-3">
+                        <input 
+                            type="text" 
+                            id="chat-input-ar" 
+                            placeholder="اكتب سؤالك هنا..." 
+                            class="flex-1 chat-input border border-gray-300 rounded-lg px-4 py-2 focus:border-blue-500"
+                            onkeypress="handleKeyPress(event, 'ar')"
+                        >
+                        <button 
+                            onclick="startVoiceRecognition('ar')" 
+                            class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 py-2 rounded-lg font-semibold transition-colors"
+                            title="تحدث"
+                        >
+                            🎤
+                        </button>
+                        <button 
+                            onclick="sendMessage('ar')" 
+                            class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition-colors"
+                        >
+                            إرسال
+                        </button>
+                    </div>
+                    <div class="mt-3 flex flex-wrap gap-2">
+                        <button onclick="askPredefined('ar', 'location')" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-sm transition-colors">📍 أين تقع عُمان؟</button>
+                        <button onclick="askPredefined('ar', 'population')" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-sm transition-colors">👥 عدد السكان</button>
+                        <button onclick="askPredefined('ar', 'vision2040')" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-sm transition-colors">🚀 رؤية 2040</button>
+                        <button onclick="askPredefined('ar', 'cooperation')" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-sm transition-colors">🤝 العلاقات الإماراتية</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Voice Chat Notice -->
+        <div class="mt-6 bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+            <div class="flex items-center">
